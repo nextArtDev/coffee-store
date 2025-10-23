@@ -54,19 +54,8 @@ export default function DiscoverMoreCarousel({
               <FadeIn
                 vars={{ delay: 0.2 * i, duration: 0.5, ease: 'sine.inOut' }}
               >
-                <GlassSurface
-                  borderWidth={0.8}
-                  brightness={50}
-                  opacity={0.93}
-                  blur={11}
-                  displace={1}
-                  backgroundOpacity={0}
-                  saturation={1}
-                  distortionScale={-180}
-                  key={'characteristics'}
-                  className="!p-1 min-w-xs !h-full aspect-square"
-                >
-                  <figure className="relative w-full h-full  border-none rounded-none">
+                <div className="!p-1 min-w-xs !h-full aspect-square bg-muted rounded-xl">
+                  <figure className="relative w-full h-full  border-none  ">
                     <Image
                       unoptimized
                       src={
@@ -104,7 +93,7 @@ export default function DiscoverMoreCarousel({
                       </GlassSurface>
                     </div>
                   </figure>
-                </GlassSurface>
+                </div>
               </FadeIn>
             </CarouselItem>
           ))}

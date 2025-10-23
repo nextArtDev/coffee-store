@@ -59,10 +59,10 @@ const page = () => {
               canAspectRatio: '4 / 7',
             },
             {
-              backgroundUrl: '/img/fruit_strawberry.png',
-              backgroundColor: 'bg-red-600',
+              backgroundUrl: '/images/scattered-roasted-coffee-beans.webp',
+              backgroundColor: 'bg-secondary',
               canMockup: '/img/cup-mockup1.png',
-              canTexture: '/img/listSoda.jpg',
+              canTexture: '/coffee-logo1.svg',
               canWidth: 400,
               canAspectRatio: '22 / 18',
             },
