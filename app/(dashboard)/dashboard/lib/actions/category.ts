@@ -2,11 +2,12 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { deleteFileFromS3, uploadFileToS3 } from './s3Upload'
+// import { deleteFileFromS3, uploadFileToS3 } from './s3Upload'
 import { CategoryFormSchema } from '../schemas'
 import { currentUser } from '@/lib/auth'
 import prisma from '@/lib/prisma'
 import { Category } from '@/lib/generated/prisma'
+import { deleteFile, uploadFile } from './diskUpload'
 
 //bunx @better-auth/cli generate
 interface CreateCategoryFormState {
@@ -22,7 +23,7 @@ interface CreateCategoryFormState {
 
 export async function createCategory(
   data: unknown,
-  path: string
+  path: string,
 ): Promise<CreateCategoryFormState> {
   const result = CategoryFormSchema.safeParse(data)
 
@@ -62,11 +63,11 @@ export async function createCategory(
     let imageIds: string[] = []
     if (result.data.images) {
       const filesToUpload = result.data.images.filter(
-        (img): img is File => img instanceof File
+        (img): img is File => img instanceof File,
       )
       const newImageUploadPromises = filesToUpload.map(async (img: File) => {
         const buffer = Buffer.from(await img.arrayBuffer())
-        return uploadFileToS3(buffer, img.name)
+        return uploadFile(buffer, img.name)
       })
       const uploadedImages = await Promise.all(newImageUploadPromises)
       imageIds = uploadedImages
@@ -109,7 +110,7 @@ interface EditCategoryFormState {
 export async function editCategory(
   data: unknown,
   categoryId: string,
-  path: string
+  path: string,
 ): Promise<EditCategoryFormState> {
   const result = CategoryFormSchema.safeParse(data)
 
@@ -191,7 +192,7 @@ export async function editCategory(
       if (isExisting.images && isExisting.images.length > 0) {
         const oldImageKeys = isExisting.images.map((img) => img.key)
         // console.log('Deleting old keys from S3:', oldImageKeys)
-        await Promise.all(oldImageKeys.map((key) => deleteFileFromS3(key)))
+        await Promise.all(oldImageKeys.map((key) => deleteFile(key)))
       }
       //   const imageIds: string[] = []
       //   for (const img of result.data.images) {
@@ -205,11 +206,11 @@ export async function editCategory(
       //     }
       //   }
       const filesToUpload = result.data.images.filter(
-        (img): img is File => img instanceof File
+        (img): img is File => img instanceof File,
       )
       const newImageUploadPromises = filesToUpload.map(async (img: File) => {
         const buffer = Buffer.from(await img.arrayBuffer())
-        return uploadFileToS3(buffer, img.name)
+        return uploadFile(buffer, img.name)
       })
       const uploadedImages = await Promise.all(newImageUploadPromises)
       const imageIds = uploadedImages
@@ -284,7 +285,7 @@ export async function deleteCategory(
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   formState: DeleteBillboardFormState,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  formData: FormData
+  formData: FormData,
 ): Promise<DeleteBillboardFormState> {
   const user = await currentUser()
   if (!user || user.role !== 'admin') {
@@ -337,7 +338,7 @@ export async function deleteCategory(
     if (isExisting.images && isExisting.images?.length > 0) {
       const oldImageKeys = isExisting.images.map((img) => img.key)
 
-      await Promise.all(oldImageKeys.map((key) => deleteFileFromS3(key)))
+      await Promise.all(oldImageKeys.map((key) => deleteFile(key)))
       //   for (const image of isExisting.images) {
       //     if (image.key) {
       //       await deleteFileFromS3(image.key)

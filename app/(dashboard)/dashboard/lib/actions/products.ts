@@ -4,11 +4,12 @@ import slugify from 'slugify'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
-import { deleteFileFromS3, uploadFileToS3 } from './s3Upload'
+// import { deleteFileFromS3, uploadFileToS3 } from './s3Upload'
 import { EnhancedProductFormSchema } from '../schemas'
 import { currentUser } from '@/lib/auth'
 import prisma from '@/lib/prisma'
 import { generateUniqueSlug } from '../server-utils'
+import { deleteFile, uploadFile } from './diskUpload'
 
 interface CreateProductFormState {
   success?: string
@@ -32,7 +33,7 @@ interface CreateProductFormState {
 
 export async function createProduct(
   data: unknown,
-  path: string
+  path: string,
 ): Promise<CreateProductFormState> {
   const result = EnhancedProductFormSchema.safeParse(data)
 
@@ -87,18 +88,18 @@ export async function createProduct(
         lower: true,
         trim: true,
       }),
-      'product'
+      'product',
     )
 
     // Handle main product images
     let imageIds: string[] = []
     if (images) {
       const filesToUpload = images.filter(
-        (img): img is File => img instanceof File
+        (img): img is File => img instanceof File,
       )
       const newImageUploadPromises = filesToUpload.map(async (img: File) => {
         const buffer = Buffer.from(await img.arrayBuffer())
-        return uploadFileToS3(buffer, img.name)
+        return uploadFile(buffer, img.name)
       })
       const uploadedImages = await Promise.all(newImageUploadPromises)
       imageIds = uploadedImages
@@ -110,11 +111,11 @@ export async function createProduct(
     let variantImageIds: string[] = []
     if (variantImages) {
       const filesToUpload = variantImages.filter(
-        (img): img is File => img instanceof File
+        (img): img is File => img instanceof File,
       )
       const newImageUploadPromises = filesToUpload.map(async (img: File) => {
         const buffer = Buffer.from(await img.arrayBuffer())
-        return uploadFileToS3(buffer, img.name)
+        return uploadFile(buffer, img.name)
       })
       const uploadedImages = await Promise.all(newImageUploadPromises)
       variantImageIds = uploadedImages
@@ -251,7 +252,7 @@ export async function createProduct(
 export async function editProduct(
   data: unknown,
   productId: string,
-  path: string
+  path: string,
 ): Promise<CreateProductFormState> {
   const result = EnhancedProductFormSchema.safeParse(data)
 
@@ -340,15 +341,15 @@ export async function editProduct(
     ) {
       if (isExisting.images && isExisting.images.length > 0) {
         const oldImageKeys = isExisting.images.map((img) => img.key)
-        await Promise.all(oldImageKeys.map((key) => deleteFileFromS3(key)))
+        await Promise.all(oldImageKeys.map((key) => deleteFile(key)))
       }
 
       const filesToUpload = result.data.images.filter(
-        (img): img is File => img instanceof File
+        (img): img is File => img instanceof File,
       )
       const newImageUploadPromises = filesToUpload.map(async (img: File) => {
         const buffer = Buffer.from(await img.arrayBuffer())
-        return uploadFileToS3(buffer, img.name)
+        return uploadFile(buffer, img.name)
       })
       const uploadedImages = await Promise.all(newImageUploadPromises)
       const imageIds = uploadedImages
@@ -378,17 +379,17 @@ export async function editProduct(
         for (const variant of isExisting.variants) {
           if (variant.images && variant.images.length > 0) {
             const oldImageKeys = variant.images.map((img) => img.key)
-            await Promise.all(oldImageKeys.map((key) => deleteFileFromS3(key)))
+            await Promise.all(oldImageKeys.map((key) => deleteFile(key)))
           }
         }
       }
 
       const filesToUpload = result.data.variantImages.filter(
-        (img): img is File => img instanceof File
+        (img): img is File => img instanceof File,
       )
       const newImageUploadPromises = filesToUpload.map(async (img: File) => {
         const buffer = Buffer.from(await img.arrayBuffer())
-        return uploadFileToS3(buffer, img.name)
+        return uploadFile(buffer, img.name)
       })
       const uploadedImages = await Promise.all(newImageUploadPromises)
       const variantImageIds = uploadedImages
@@ -501,7 +502,7 @@ export async function editProduct(
 
         // Track processed variants by size-color combination
         const formVariantKeys = result.data.variants.map(
-          (v) => `${v.size}-${v.colorHex}`
+          (v) => `${v.size}-${v.colorHex}`,
         )
 
         // Process each variant from the form
@@ -510,7 +511,7 @@ export async function editProduct(
 
           // Find existing variant by size name and color hex
           const existingVariant = existingVariants.find(
-            (v) => `${v.size.name}-${v.color.hex}` === variantKey
+            (v) => `${v.size.name}-${v.color.hex}` === variantKey,
           )
 
           // Create or get Size
@@ -568,8 +569,8 @@ export async function editProduct(
         const variantsToDelete = existingVariants.filter(
           (existingVariant) =>
             !formVariantKeys.includes(
-              `${existingVariant.size.name}-${existingVariant.color.hex}`
-            )
+              `${existingVariant.size.name}-${existingVariant.color.hex}`,
+            ),
         )
 
         if (variantsToDelete.length > 0) {
@@ -577,9 +578,7 @@ export async function editProduct(
           for (const variant of variantsToDelete) {
             if (variant.images && variant.images.length > 0) {
               const oldImageKeys = variant.images.map((img) => img.key)
-              await Promise.all(
-                oldImageKeys.map((key) => deleteFileFromS3(key))
-              )
+              await Promise.all(oldImageKeys.map((key) => deleteFile(key)))
             }
           }
 
@@ -629,7 +628,7 @@ export async function editProduct(
                 ? coffeeCharacteristics.aromaNotes.join(',')
                 : coffeeCharacteristics.aromaNotes,
               brewingMethods: Array.isArray(
-                coffeeCharacteristics.brewingMethods
+                coffeeCharacteristics.brewingMethods,
               )
                 ? coffeeCharacteristics.brewingMethods.join(',')
                 : coffeeCharacteristics.brewingMethods,
@@ -695,7 +694,7 @@ export async function deleteProduct(
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   formState: DeleteProductFormState,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  formData: FormData
+  formData: FormData,
 ): Promise<DeleteProductFormState> {
   const user = await currentUser()
   if (!user || user.role !== 'admin') {
@@ -753,7 +752,7 @@ export async function deleteProduct(
     // Delete product images from S3
     if (isExisting?.images && isExisting.images.length > 0) {
       const oldImageKeys = isExisting.images.map((img) => img.key)
-      await Promise.all(oldImageKeys.map((key) => deleteFileFromS3(key)))
+      await Promise.all(oldImageKeys.map((key) => deleteFile(key)))
     }
 
     // Delete variant images from S3
@@ -761,7 +760,7 @@ export async function deleteProduct(
       for (const variant of isExisting.variants) {
         if (variant.images && variant.images.length > 0) {
           const oldImageKeys = variant.images.map((img) => img.key)
-          await Promise.all(oldImageKeys.map((key) => deleteFileFromS3(key)))
+          await Promise.all(oldImageKeys.map((key) => deleteFile(key)))
         }
       }
     }

@@ -2,11 +2,12 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { deleteFileFromS3, uploadFileToS3 } from './s3Upload'
+// import { deleteFileFromS3, uploadFileToS3 } from './s3Upload'
 import { SubCategoryFormSchema } from '../schemas'
 import { currentUser } from '@/lib/auth'
 import prisma from '@/lib/prisma'
 import { SubCategory } from '@/lib/generated/prisma'
+import { deleteFile, uploadFile } from './diskUpload'
 
 interface CreateSubCategoryFormState {
   success?: string
@@ -22,7 +23,7 @@ interface CreateSubCategoryFormState {
 
 export async function createSubCategory(
   data: unknown,
-  path: string
+  path: string,
 ): Promise<CreateSubCategoryFormState> {
   const result = SubCategoryFormSchema.safeParse(data)
 
@@ -84,11 +85,11 @@ export async function createSubCategory(
     let imageIds: string[] = []
     if (result.data.images) {
       const filesToUpload = result.data.images.filter(
-        (img): img is File => img instanceof File
+        (img): img is File => img instanceof File,
       )
       const newImageUploadPromises = filesToUpload.map(async (img: File) => {
         const buffer = Buffer.from(await img.arrayBuffer())
-        return uploadFileToS3(buffer, img.name)
+        return uploadFile(buffer, img.name)
       })
       const uploadedImages = await Promise.all(newImageUploadPromises)
       imageIds = uploadedImages
@@ -129,7 +130,7 @@ interface EditSubCategoryFormState {
 export async function editSubCategory(
   data: unknown,
   subCategoryId: string,
-  path: string
+  path: string,
 ): Promise<EditSubCategoryFormState> {
   const result = SubCategoryFormSchema.safeParse(data)
 
@@ -213,14 +214,14 @@ export async function editSubCategory(
       if (isExisting.images && isExisting.images.length > 0) {
         const oldImageKeys = isExisting.images.map((img) => img.key)
         // console.log('Deleting old keys from S3:', oldImageKeys)
-        await Promise.all(oldImageKeys.map((key) => deleteFileFromS3(key)))
+        await Promise.all(oldImageKeys.map((key) => deleteFile(key)))
       }
       const filesToUpload = result.data.images.filter(
-        (img): img is File => img instanceof File
+        (img): img is File => img instanceof File,
       )
       const newImageUploadPromises = filesToUpload.map(async (img: File) => {
         const buffer = Buffer.from(await img.arrayBuffer())
-        return uploadFileToS3(buffer, img.name)
+        return uploadFile(buffer, img.name)
       })
       const uploadedImages = await Promise.all(newImageUploadPromises)
       const imageIds = uploadedImages
@@ -297,7 +298,7 @@ export async function deleteSubCategory(
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   formState: DeleteSubCategoryFormState,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  formData: FormData
+  formData: FormData,
 ): Promise<DeleteSubCategoryFormState> {
   const user = await currentUser()
   if (!user || user.role !== 'admin') {
@@ -348,7 +349,7 @@ export async function deleteSubCategory(
     if (isExisting?.images && isExisting?.images?.length > 0) {
       const oldImageKeys = isExisting.images.map((img) => img.key)
 
-      await Promise.all(oldImageKeys.map((key) => deleteFileFromS3(key)))
+      await Promise.all(oldImageKeys.map((key) => deleteFile(key)))
     }
     await prisma.subCategory.delete({
       where: {
