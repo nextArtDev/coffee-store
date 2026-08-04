@@ -16,7 +16,7 @@ import Image from 'next/image'
 
 import { useActionState, useEffect, useMemo, useTransition } from 'react'
 
-import { Order, OrderItem, ShippingAddress } from '@/lib/generated/prisma'
+import { Order, OrderItem, ShippingAddress } from '@/lib/generated/prisma/client'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { deliverOrder, updateOrderToPaidCOD } from '@/lib/home/actions/order'
 import { toast } from 'sonner'

@@ -26,7 +26,7 @@ import {
   ShoppingCart,
   Users,
 } from 'lucide-react'
-import { $Enums } from '@/lib/generated/prisma'
+import { $Enums } from '@/lib/generated/prisma/client'
 import { cn } from '@/lib/utils'
 import { Separator } from '../ui/separator'
 import { Badge } from '../ui/badge'

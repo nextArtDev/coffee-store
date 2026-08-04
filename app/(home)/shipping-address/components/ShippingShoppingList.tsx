@@ -1,5 +1,5 @@
 import { Separator } from '@/components/ui/separator'
-import { CartItem } from '@/lib/generated/prisma'
+import { CartItem } from '@/lib/generated/prisma/client'
 import { cn } from '@/lib/utils'
 import Image from 'next/image'
 import Link from 'next/link'

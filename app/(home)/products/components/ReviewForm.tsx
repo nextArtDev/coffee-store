@@ -33,7 +33,7 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
 import { toast } from 'sonner'
-import { Review } from '@/lib/generated/prisma'
+import { Review } from '@/lib/generated/prisma/client'
 import { ReviewFormSchema } from '@/lib/home/schemas'
 import { usePathname } from 'next/navigation'
 import { handleServerErrors } from '@/app/(dashboard)/dashboard/lib/server-utils'

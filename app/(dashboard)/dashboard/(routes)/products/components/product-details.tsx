@@ -51,7 +51,7 @@ import {
   ShippingFeeMethod,
   Size,
   Spec,
-} from '@/lib/generated/prisma'
+} from '@/lib/generated/prisma/client'
 import { useQuery } from '@tanstack/react-query'
 // import { NumberInput } from '@tremor/react'
 import { Loader2 } from 'lucide-react'

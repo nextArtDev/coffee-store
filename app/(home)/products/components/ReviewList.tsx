@@ -1,7 +1,7 @@
 import { ProductReview } from '@/lib/types/home'
 
 import TestimonialCarousel from '@/components/home/testemonial/Testemonial'
-import { Review } from '@/lib/generated/prisma'
+import { Review } from '@/lib/generated/prisma/client'
 import Link from 'next/link'
 import ReviewForm from './ReviewForm'
 

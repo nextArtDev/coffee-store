@@ -16,7 +16,7 @@ import {
   OrderItem,
   Province,
   ShippingAddress,
-} from '@/lib/generated/prisma'
+} from '@/lib/generated/prisma/client'
 import { Button } from '@/components/ui/button'
 
 export type OrderTypeColumn = {

@@ -1,5 +1,5 @@
 import { currentUser } from '@/lib/auth'
-import { City, Province, ShippingAddress } from '@/lib/generated/prisma'
+import { City, Province, ShippingAddress } from '@/lib/generated/prisma/client'
 import prisma from '@/lib/prisma'
 
 export async function getMyCart() {

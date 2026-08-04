@@ -4,7 +4,7 @@ import {
   type FieldValues,
   type FieldPath,
 } from 'react-hook-form'
-import { PrismaClient } from '@/lib/generated/prisma'
+import { PrismaClient } from '@/lib/generated/prisma/client'
 import prisma from '@/lib/prisma'
 
 /**

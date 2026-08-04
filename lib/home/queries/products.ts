@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { currentUser } from '@/lib/auth'
-import { Prisma, Review } from '@/lib/generated/prisma'
+import { Prisma, Review } from '@/lib/generated/prisma/client'
 import prisma from '@/lib/prisma'
 import {
   CategoryWithStats,

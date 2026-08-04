@@ -5,7 +5,7 @@ import { BadgeCheck, BadgeMinus } from 'lucide-react'
 import { ColumnDef } from '@tanstack/react-table'
 
 import { CellActions } from './cell-actions'
-import { Category, Image } from '@/lib/generated/prisma'
+import { Category, Image } from '@/lib/generated/prisma/client'
 
 export type SubCategoryColumn = {
   id: string

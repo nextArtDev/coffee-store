@@ -35,7 +35,7 @@ import {
 } from '@/components/ui/select'
 
 import { toast } from 'sonner'
-import { Category, Image } from '@/lib/generated/prisma'
+import { Category, Image } from '@/lib/generated/prisma/client'
 import { usePathname } from 'next/navigation'
 import InputFileUpload from '../../../components/file-input/InputFileUpload'
 import { Loader2 } from 'lucide-react'

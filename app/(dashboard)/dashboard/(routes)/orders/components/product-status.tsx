@@ -1,4 +1,4 @@
-import { ProductStatus } from '@/lib/generated/prisma'
+import { ProductStatus } from '@/lib/generated/prisma/client'
 import { Package } from 'lucide-react' // Lucide package icon
 
 interface ProductStatusTagProps {

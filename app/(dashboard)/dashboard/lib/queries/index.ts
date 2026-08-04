@@ -18,7 +18,7 @@ import {
   Spec,
   SubCategory,
   User,
-} from '@/lib/generated/prisma'
+} from '@/lib/generated/prisma/client'
 import prisma from '@/lib/prisma'
 import { cache } from 'react'
 

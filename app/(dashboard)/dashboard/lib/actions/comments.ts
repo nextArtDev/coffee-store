@@ -1,7 +1,7 @@
 'use server'
 
 import { currentUser } from '@/lib/auth'
-import { Review } from '@/lib/generated/prisma'
+import { Review } from '@/lib/generated/prisma/client'
 import prisma from '@/lib/prisma'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'

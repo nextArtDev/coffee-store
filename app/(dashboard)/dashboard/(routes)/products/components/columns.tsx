@@ -28,7 +28,7 @@ import {
   ProductVariant,
   Size,
   SubCategory,
-} from '@/lib/generated/prisma'
+} from '@/lib/generated/prisma/client'
 import { useModal } from '@/providers/modal-provider'
 import { ColumnDef } from '@tanstack/react-table'
 import {

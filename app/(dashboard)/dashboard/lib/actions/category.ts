@@ -6,7 +6,7 @@ import { redirect } from 'next/navigation'
 import { CategoryFormSchema } from '../schemas'
 import { currentUser } from '@/lib/auth'
 import prisma from '@/lib/prisma'
-import { Category } from '@/lib/generated/prisma'
+import { Category } from '@/lib/generated/prisma/client'
 import { deleteFile, uploadFile } from './diskUpload'
 
 //bunx @better-auth/cli generate

@@ -1,6 +1,6 @@
 'use client'
 
-import { CartItem } from '@/lib/generated/prisma'
+import { CartItem } from '@/lib/generated/prisma/client'
 import ShippingShoppingList from './ShippingShoppingList'
 
 export default function ShippingOrders({

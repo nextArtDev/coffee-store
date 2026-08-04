@@ -15,7 +15,7 @@ import {
   OrderItem,
   Province,
   ShippingAddress,
-} from '@/lib/generated/prisma'
+} from '@/lib/generated/prisma/client'
 import { Button } from '@/components/ui/button'
 import CustomModal from '@/app/(dashboard)/dashboard/components/custom-modal'
 import PaymentStatusTag from '@/app/(dashboard)/dashboard/(routes)/orders/components/payment-status'

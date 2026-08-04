@@ -10,7 +10,7 @@ import {
   ChocolateCharacteristics,
   CoffeeCharacteristics,
   EquipmentSpecs,
-} from '@/lib/generated/prisma'
+} from '@/lib/generated/prisma/client'
 
 // Type definitions based on your Prisma models (same as before)
 // interface CoffeeCharacteristics {

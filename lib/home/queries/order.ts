@@ -6,7 +6,7 @@ import {
   PaymentDetails,
   Province,
   ShippingAddress,
-} from '@/lib/generated/prisma'
+} from '@/lib/generated/prisma/client'
 import prisma from '@/lib/prisma'
 
 export async function getOrderById(orderId: string) {

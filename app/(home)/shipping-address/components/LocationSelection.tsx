@@ -17,7 +17,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
-import { Province } from '@/lib/generated/prisma'
+import { Province } from '@/lib/generated/prisma/client'
 import { getCityById, getCityByProvinceId } from '@/lib/home/actions/location'
 
 interface ProvinceCityProps {

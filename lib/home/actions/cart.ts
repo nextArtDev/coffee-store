@@ -1,7 +1,7 @@
 'use server'
 
 import { currentUser } from '@/lib/auth'
-import { Cart, CartItem } from '@/lib/generated/prisma'
+import { Cart, CartItem } from '@/lib/generated/prisma/client'
 import prisma from '@/lib/prisma'
 import { calculateShippingCost } from '@/lib/shipping-price'
 

@@ -23,7 +23,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { User } from '@/lib/generated/prisma'
+import { User } from '@/lib/generated/prisma/client'
 // import { useToast } from '@/hooks/use-toast'
 // import { updateUser } from '@/lib/actions/user.actions';
 // import { updateUserSchema } from '@/lib/validators';

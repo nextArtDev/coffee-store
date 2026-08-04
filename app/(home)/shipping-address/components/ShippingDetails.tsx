@@ -22,7 +22,7 @@ import { toast } from 'sonner'
 import { ArrowLeft, Loader } from 'lucide-react'
 import { usePathname, useRouter } from 'next/navigation'
 import ProvinceCity from './LocationSelection'
-import { City, Province, ShippingAddress, User } from '@/lib/generated/prisma'
+import { City, Province, ShippingAddress, User } from '@/lib/generated/prisma/client'
 import { shippingAddressSchema } from '@/lib/home/schemas'
 import { handleServerErrors } from '@/app/(dashboard)/dashboard/lib/server-utils'
 import {

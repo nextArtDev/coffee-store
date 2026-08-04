@@ -5,7 +5,7 @@ import Image from 'next/image'
 import OrderStatusSelect from './order-status-select'
 import { OrderStatus, PaymentStatus } from '@/lib/types/home'
 import PaymentStatusTag from './payment-status'
-// import { ProductStatus } from '@/lib/generated/prisma'
+// import { ProductStatus } from '@/lib/generated/prisma/client'
 import { OrderTypeColumn } from './columns'
 
 interface Props {

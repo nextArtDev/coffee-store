@@ -1,4 +1,4 @@
-import { ShippingFeeMethod } from '@/lib/generated/prisma'
+import { ShippingFeeMethod } from '@/lib/generated/prisma/client'
 import { z } from 'zod'
 
 // Define your constants for validation

@@ -27,7 +27,7 @@ import {
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { toast } from 'sonner'
-import { Category, Image, SubCategory } from '@/lib/generated/prisma'
+import { Category, Image, SubCategory } from '@/lib/generated/prisma/client'
 import { usePathname } from 'next/navigation'
 import {
   Select,

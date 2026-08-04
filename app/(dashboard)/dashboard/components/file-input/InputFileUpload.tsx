@@ -14,7 +14,7 @@ import { useFormContext } from 'react-hook-form'
 
 import { FileInput, FileUploader } from './file-input' // Assuming this is your component
 import ImageSlider from './ImageSlider'
-import { Image } from '@/lib/generated/prisma'
+import { Image } from '@/lib/generated/prisma/client'
 import {
   Dialog,
   DialogContent,

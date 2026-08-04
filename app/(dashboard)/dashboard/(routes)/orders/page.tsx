@@ -10,7 +10,7 @@ import {
   OrderItem,
   Province,
   ShippingAddress,
-} from '@/lib/generated/prisma'
+} from '@/lib/generated/prisma/client'
 import { Suspense } from 'react'
 import { DataTableSkeleton } from '../../components/shared/DataTableSkeleton'
 import { Heading } from '../../components/shared/Heading'

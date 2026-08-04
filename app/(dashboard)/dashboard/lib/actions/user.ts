@@ -1,7 +1,7 @@
 'use server'
 
 import { currentUser } from '@/lib/auth'
-import { Role, User } from '@/lib/generated/prisma'
+import { Role, User } from '@/lib/generated/prisma/client'
 import prisma from '@/lib/prisma'
 import { deleteFileFromS3 } from './s3Upload'
 import { redirect } from 'next/navigation'

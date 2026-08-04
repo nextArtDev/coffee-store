@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation'
 import { CouponFormSchema } from '../schemas'
 import { currentUser } from '@/lib/auth'
 import prisma from '@/lib/prisma'
-import { Coupon } from '@/lib/generated/prisma'
+import { Coupon } from '@/lib/generated/prisma/client'
 
 interface CreateCouponFormState {
   success?: string
